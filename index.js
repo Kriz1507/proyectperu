@@ -24,7 +24,7 @@ app.get('/', function(req, res) {
 });
 
 app.get('/usuarios', function(req, res) {
-    let consulta = "SELECT * FROM usuario";
+    let consulta = "SELECT * FROM usuarios";
     conexion.query(consulta, function(error, resultados) {
         if (error) {
             console.error(error);
@@ -55,7 +55,7 @@ app.post('/validar', function(req, res) {
 app.post("/registrar", function(req, res) {
     const { dni, nombres, correo, celular } = req.body;
     const sql = `
-        INSERT INTO usuario (dni, nombres, correo, celular) 
+        INSERT INTO usuarios (dni, nombres, correo, celular) 
         VALUES (?, ?, ?, ?)
     `;
     
